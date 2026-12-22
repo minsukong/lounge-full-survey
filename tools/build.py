@@ -19,6 +19,12 @@ PARTS = {
     "앱": ("app", "앱(Native)과 웹의 개발 범위, 주고받을 값, 화면 ID에서 확인할 내용을 정리했습니다."),
 }
 LEVELS = ["높음", "보통", "낮음"]
+# 결정되지 않은 내용이 기획서에 어떻게 적혀 있는지
+MARKS = {
+    "언급 없음": "필요한 정책이나 화면에 대한 설명이 없습니다. 누락인지 협의 중인지 알 수 없습니다.",
+    "미결 표시": "[미결]이나 [확인 필요]로 적혀 있지만 담당자와 예정일이 없습니다.",
+    "내용 불일치": "설명은 있지만 기획서 안에서 또는 IA와 서로 다릅니다.",
+}
 KEY_LIMIT = 3  # 메뉴 하나에서 파트별로 고르는 핵심 문제 수
 # 번호(기획서 페이지 번호), 표시 이름, IA 분류(None이면 판매채널 시트), WBS 끝번호
 MENUS = [
@@ -84,9 +90,9 @@ def read_details():
         for block in re.split(r"^## ", text, flags=re.M)[1:]:
             item_id, name = block.splitlines()[0].split(" ", 1)
             fields = dict(re.findall(r"^- ([^:\n]+): (.+)$", block.split("```")[0], re.M))
-            missing = [k for k in ("관점", "우선순위", "화면", "기획서", "문제", "정할 것", "제안") if k not in fields]
+            missing = [k for k in ("관점", "우선순위", "기획서 표시", "화면", "기획서", "문제", "정할 것", "제안") if k not in fields]
             parts, key = split_ids(fields.get("관점", "")), split_ids(fields.get("핵심", ""))
-            if missing or fields["우선순위"] not in LEVELS or set(parts) - set(PARTS) or set(key) - set(parts):
+            if missing or fields["우선순위"] not in LEVELS or fields["기획서 표시"] not in MARKS or set(parts) - set(PARTS) or set(key) - set(parts):
                 raise SystemExit(f"{path.name} {item_id}: 항목 형식 오류 {missing}")
             chart = re.search(r"```mermaid\n(.*?)\n```", block, re.S)
             items.append({"id": item_id, "menu": no, "name": name, "parts": parts, "key": key, "f": fields,
@@ -142,6 +148,10 @@ def figure(chart, caption):
 
 def level(name):
     return f'<span class="level level-{LEVELS.index(name) + 1}">{name}</span>'
+
+
+def mark(name):
+    return f'<span class="mark{" is-none" if name == "언급 없음" else ""}">{name}</span>'
 
 
 def stat(label, value, href="", urgent=False):
@@ -285,6 +295,24 @@ def schedule_chart(menus):
 {rows}</div></div>"""
 
 
+def request_section(items):
+    """기획서에 어떻게 적혀 있는지 집계하고, 정책이 정해지기 전에 요청할 표시 방법을 안내한다."""
+    rows = []
+    for name, text in MARKS.items():
+        found = [i for i in items if i["f"]["기획서 표시"] == name]
+        rows.append([mark(name), text, f"{len(found)}개", f"{count_urgent(found)}개"])
+    formats = table(["상태", "적을 내용", "작성 예시"], [
+        ["확정", "정해진 정책", "[확정] 정책 내용"],
+        ["협의 중", "협의할 내용, 담당자, 예정일", "[협의 중] 로그인 유지 기간 (담당자 이름, 결정 예정일)"],
+        ["추가 예정", "추가할 내용, 담당자, 예정일", "[추가 예정] 휴면 해제 화면 (담당자 이름, 추가 예정일)"],
+        ["해당 없음", "적용하지 않는 이유", "[해당 없음] 적용하지 않는 이유"]])
+    return f"""<p>모든 정책을 바로 확정해 달라는 요청이 아닙니다. 아직 정해지지 않았더라도 필요한 정책마다 설명(Description)에 현재 상태를 적어 달라는 요청입니다. 상태를 알아야 먼저 개발할 화면과 기다릴 화면을 나눌 수 있습니다.</p>
+<h3>현재 기획서의 표시 상태</h3>
+{table(["구분", "의미", "문제", "우선순위 높음"], rows)}
+<h3>설명에 적을 상태</h3>
+{formats}"""
+
+
 def build_index(items, menus):
     screens = count_screens()
     done = [f"{no} {esc(name)}" for no, name, *_ in MENUS if no in menus]
@@ -295,12 +323,13 @@ def build_index(items, menus):
 <p>메뉴 {len(MENUS)}개 중 {len(done)}개를 조사했습니다({", ".join(done)}). 여러 파트에 해당하는 문제는 각 파트에 중복 집계합니다.</p>""", True)
     body += section("2. 메뉴 × 파트별 문제", "<p>큰 숫자는 우선순위 높음의 문제 수입니다. <span class='desktop-only'>작은 숫자는 전체 문제 수입니다.</span> 칸을 선택하면 해당 메뉴로 이동합니다.</p>\n"
                     + heatmap(screens, items, menus))
-    body += section("3. 메뉴별 개발 일정", "<p>WBS v4.0(31주차)의 계획일이며 실제 진행 상황과 다를 수 있습니다. "
+    body += section("3. 기획 요청 사항", request_section(items))
+    body += section("4. 메뉴별 개발 일정", "<p>WBS v4.0(31주차)의 계획일이며 실제 진행 상황과 다를 수 있습니다. "
                     "조사 전이면서 계획상 개발 기간이거나 30일 안에 시작하는 메뉴는 오른쪽에 빨간색 표시가 붙습니다.</p>\n" + schedule_chart(menus))
-    body += section("4. 조사 범위", table(["구분", "대상"], [
+    body += section("5. 조사 범위", table(["구분", "대상"], [
         ["포함", "사용자가 이용하는 FO 화면 전체. 하이브리드 앱, 모바일 웹, PC 웹, 판매채널"],
         ["제외", "현장운영(OO, OO-K), 파트너오피스(PO, PO-K), 경영진 대시보드. 추후 필요하면 추가합니다."]]))
-    body += section("5. 원본 자료", table(["자료", "내용"], [
+    body += section("6. 원본 자료", table(["자료", "내용"], [
         [f'<a href="{IA_URL}">FO IA v0.8</a>', "화면 ID, Native와 Web view 구분, 메뉴 구조"],
         [f'<a href="{WBS_URL}">WBS v4.0 (31주차)</a>', "프론트엔드, 백엔드, 앱의 계획 일정"]]))
     page("index.html", SITE, "기획서에서 누락되었거나 서로 다른 내용을 디자인, 프론트엔드, 백엔드, 앱 파트로 나눠 정리했습니다.",
@@ -375,7 +404,7 @@ def issue(i, part):
     if f.get("댓글 위치", "").startswith("https://"):
         links.append(f'<a href="{esc(f["댓글 위치"])}">댓글 위치</a>')
     meta = [i["id"], esc(f["화면"]), *links] + ([f'함께 확인할 파트: {", ".join(others)}'] if others else [])
-    return (f'<article class="issue" id="{i["id"]}"><h3>{level(f["우선순위"])} {esc(i["name"])}</h3>'
+    return (f'<article class="issue" id="{i["id"]}"><h3>{level(f["우선순위"])} {mark(f["기획서 표시"])} {esc(i["name"])}</h3>'
             f'<p>{esc(f["문제"])}</p>'
             + (figure(i["chart"], f'{f["화면"]} 기준') if i["chart"] else "")
             + f'<dl><dt>결정 사항</dt><dd>{esc(f["정할 것"])}</dd><dt>제안</dt><dd>{esc(f["제안"])}</dd></dl>'

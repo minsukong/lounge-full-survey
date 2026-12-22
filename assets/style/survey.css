@@ -14,6 +14,8 @@ main section:first-child h2 { margin-top: 48px; }
 .level-1 { color: #fff; background: #b8323d; }
 .level-2 { color: var(--krds-primary-70); background: var(--krds-primary-10); }
 .level-3 { color: var(--krds-gray-70); background: var(--krds-gray-10); }
+.mark { display: inline-block; padding: 1px 9px; color: var(--krds-gray-70); background: var(--krds-gray-0); border: 1px solid var(--krds-gray-30); border-radius: 999px; font-size: 14px; font-weight: 700; vertical-align: 3px; white-space: nowrap; }
+.mark.is-none { color: #b8323d; border-color: #b8323d; }
 .state { color: var(--krds-gray-60); white-space: nowrap; }
 .state.is-on { color: var(--krds-success-50); font-weight: 700; }
 .issue { margin: 24px 0; padding: 24px 28px; border: 1px solid var(--krds-gray-20); border-radius: var(--krds-radius); scroll-margin-top: 24px; }
