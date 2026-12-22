@@ -174,6 +174,8 @@ def page(path, title, intro, body, menus, part="", menu_no=""):
             else:
                 links.append(f'<span title="조사 전">{no} {esc(name)}</span>')
         nav += f'<nav class="survey-nav menu-nav" aria-label="{part} 메뉴 이동">{"".join(links)}</nav>'
+    # Figma, Google Sheets 같은 외부 링크만 새 창으로 연다.
+    body = re.sub(r'<a (?=[^>]*href="https?://)', '<a target="_blank" rel="noopener" ', body)
     target = ROOT / path
     target.parent.mkdir(exist_ok=True)
     target.write_text(f"""<!doctype html>

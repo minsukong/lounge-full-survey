@@ -67,13 +67,16 @@ main section:first-child h2 { margin-top: 48px; }
 .heat a { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; color: inherit; text-decoration: none; }
 .heat strong { color: inherit; font-size: 18px; }
 .heat small { font-size: 13px; }
-.heat a:hover { outline: 2px solid var(--krds-gray-90); border-radius: 4px; }
-.heat.is-empty { color: var(--krds-gray-60); background: var(--krds-gray-5); font-size: 13px; }
-.heat-0 { color: var(--krds-gray-90); background: #fbeff0; }
-.heat-1 { color: var(--krds-gray-90); background: #f5ccd0; }
-.heat-2 { color: var(--krds-gray-90); background: #ea9aa1; }
-.heat-3 { color: #fff; background: #c9323f; }
-.heat-4 { color: #fff; background: #8f1d28; }
+.heat a:hover, .heat a:focus-visible { outline: 3px solid var(--krds-gray-90); outline-offset: -1px; border-radius: 4px; box-shadow: none; }
+.heat.is-empty { --heat: var(--krds-gray-5); color: var(--krds-gray-60); background: var(--heat); font-size: 13px; }
+/* 공통 표의 행 hover 배경(!important)이 단계 색을 덮지 않게 한다. */
+.heatmap tbody tr:hover td.heat { background: var(--heat) !important; }
+.heatmap tbody tr:hover th { background: var(--krds-primary-5); }
+.heat-0 { color: var(--krds-gray-90); --heat: #fbeff0; background: var(--heat); }
+.heat-1 { color: var(--krds-gray-90); --heat: #f5ccd0; background: var(--heat); }
+.heat-2 { color: var(--krds-gray-90); --heat: #ea9aa1; background: var(--heat); }
+.heat-3 { color: #fff; --heat: #c9323f; background: var(--heat); }
+.heat-4 { color: #fff; --heat: #8f1d28; background: var(--heat); }
 
 .gantt { min-width: 840px; padding-top: 20px; font-size: 14px; }
 .gantt-row { display: grid; grid-template-columns: 160px 1fr 165px; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--krds-gray-10); }
