@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>앱 파트</title>
+<link rel="stylesheet" href="assets/style/presentation-theme.css" />
+<link rel="stylesheet" href="assets/style/survey.css" />
+</head>
+<body>
+<header>
+<div class="type">더라운지 3.0 FO 상황판</div>
+<h1>앱 파트</h1>
+<p>앱(Native)과 웹의 개발 범위, 주고받을 값, 화면 ID에서 확인할 내용을 정리했습니다.</p>
+<nav class="survey-nav" aria-label="파트 이동"><a href="index.html">전체 상황판</a><a href="design.html">디자인</a><a href="frontend.html">프론트엔드</a><a href="backend.html">백엔드</a><a href="app.html" aria-current="page">앱</a></nav><nav class="survey-nav menu-nav" aria-label="앱 메뉴 이동"><a href="app.html" aria-current="page">핵심</a><span title="조사 전">01 공통</span><span title="조사 전">02 메인</span><a href="app/03.html">03 로그인 &amp; 회원가입</a><span title="조사 전">04 마이페이지</span><span title="조사 전">05 사용처 탐색</span><span title="조사 전">06 상품</span><span title="조사 전">07 제휴카드</span><span title="조사 전">08 주문/결제</span><span title="조사 전">09 프로모션/이벤트</span><span title="조사 전">10 쿠폰북</span><span title="조사 전">11 공항안내</span><span title="조사 전">12 고객센터</span><span title="조사 전">13 앱 설정</span><span title="조사 전">14 기타(오류·로딩 등)</span><span title="조사 전">15 판매채널</span></nav>
+</header>
+<main>
+<section>
+<h2 class="bx-active">1. 가장 중요한 점</h2>
+<h3>03 로그인 &amp; 회원가입</h3>
+<a class="key" href="app/03.html#S03-15"><strong>SNS 로그인의 앱·웹 처리 구분 불일치</strong><span>기획서에는 모바일에서 SNS 앱을 호출한다고 적혀 있지만, IA에는 웹 화면(Web view)으로만 표시되어 있습니다.</span></a>
+<a class="key" href="app/03.html#S03-17"><strong>생체인증 결과의 앱·웹 전달 방식 없음</strong><span>생체인증은 앱에서 처리하고 실패 안내는 웹 로그인 화면에 표시됩니다. 앱과 웹이 주고받을 값은 정해지지 않았습니다.</span></a>
+<a class="key" href="app/03.html#S03-25"><strong>본인확인 후 앱 복귀와 입력값 유지 기준 없음</strong><span>본인확인은 토스, 카카오뱅크 같은 외부 앱이나 인증 창에서 진행됩니다. 인증을 마친 뒤 더라운지 앱으로 돌아오는 방식과 입력값을 유지하는 기준이 없습니다.</span></a>
+
+</section>
+<section>
+<h2>2. 메뉴별 현황</h2>
+<div class="wide"><table class="menus"><thead><tr><th scope="col">메뉴</th><th scope="col">조사</th><th scope="col">높음</th><th scope="col">보통</th><th scope="col">낮음</th></tr></thead><tbody><tr><td>01 공통</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>02 메인</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td><a href="app/03.html">03 로그인 &amp; 회원가입</a></td><td><span class="state is-on">조사 완료</span></td><td>9</td><td>5</td><td>0</td></tr><tr><td>04 마이페이지</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>05 사용처 탐색</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>06 상품</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>07 제휴카드</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>08 주문/결제</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>09 프로모션/이벤트</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>10 쿠폰북</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>11 공항안내</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>12 고객센터</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>13 앱 설정</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>14 기타(오류·로딩 등)</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr><tr><td>15 판매채널</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div>
+</section>
+<section>
+<h2>3. 앱 개발 계획</h2>
+<p>WBS v4.0(31주차)의 앱(Flutter) 계획일입니다. 각 작업을 시작하기 전에 앱과 웹의 구분을 정해야 합니다.</p>
+<table><thead><tr><th scope="col">작업</th><th scope="col">계획</th></tr></thead><tbody><tr><td>Flutter 앱 공통 기반·Flavor</td><td>27.02.01~27.02.21</td></tr><tr><td>WebView 세션·쿠키·인증 연계</td><td>27.02.22~27.03.12</td></tr><tr><td>네이티브 기능 Bridge</td><td>27.03.15~27.03.31</td></tr><tr><td>GPS 기능 구현</td><td>27.03.15~27.03.31</td></tr><tr><td>푸시 알림·딥링크</td><td>27.02.22~27.03.12</td></tr><tr><td>생체인증·잠금·보안 저장소</td><td>27.02.01~27.02.21</td></tr><tr><td>권한·앱 설정·외부 앱 전환</td><td>27.02.01~27.02.21</td></tr><tr><td>네트워크·버전·점검 대응</td><td>27.02.22~27.03.12</td></tr><tr><td>스토어 배포 사전작업</td><td>27.03.15~27.03.31</td></tr></tbody></table>
+</section>
+</main>
+<footer><p>앱 파트</p></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/survey.js"></script>
+<script src="assets/js/mermaid.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>백엔드 파트</title>
+<link rel="stylesheet" href="assets/style/presentation-theme.css" />
+<link rel="stylesheet" href="assets/style/survey.css" />
+</head>
+<body>
+<header>
+<div class="type">더라운지 3.0 FO 상황판</div>
+<h1>백엔드 파트</h1>
+<p>API 개발에 필요한 값, 상태 정의, 정책에서 확인할 내용을 정리했습니다.</p>
+<nav class="survey-nav" aria-label="파트 이동"><a href="index.html">전체 상황판</a><a href="design.html">디자인</a><a href="frontend.html">프론트엔드</a><a href="backend.html" aria-current="page">백엔드</a><a href="app.html">앱</a></nav><nav class="survey-nav menu-nav" aria-label="백엔드 메뉴 이동"><a href="backend.html" aria-current="page">핵심</a><span title="조사 전">01 공통</span><span title="조사 전">02 메인</span><a href="backend/03.html">03 로그인 &amp; 회원가입</a><span title="조사 전">04 마이페이지</span><span title="조사 전">05 사용처 탐색</span><span title="조사 전">06 상품</span><span title="조사 전">07 제휴카드</span><span title="조사 전">08 주문/결제</span><span title="조사 전">09 프로모션/이벤트</span><span title="조사 전">10 쿠폰북</span><span title="조사 전">11 공항안내</span><span title="조사 전">12 고객센터</span><span title="조사 전">13 앱 설정</span><span title="조사 전">14 기타(오류·로딩 등)</span><span title="조사 전">15 판매채널</span></nav>
+</header>
+<main>
+<section>
+<h2 class="bx-active">1. 가장 중요한 점</h2>
+<h3>03 로그인 &amp; 회원가입</h3>
+<a class="key" href="backend/03.html#S03-07"><strong>로그인 유지 기준 없음</strong><span>앱을 다시 실행하거나 며칠 뒤 접속했을 때 로그인이 유지되는지에 대한 기준이 없습니다.</span></a>
+<a class="key" href="backend/03.html#S03-23"><strong>외국인 회원의 중복 가입 확인 기준 없음</strong><span>외국인은 본인확인을 하지 않아 기존 회원인지 확인할 기준이 없습니다. 1인 1계정 원칙과 탈퇴 후 24시간 재가입 제한을 적용할 방법도 적혀 있지 않습니다.</span></a>
+<a class="key" href="backend/03.html#S03-24"><strong>1인 1계정 원칙과 아이디 찾기 결과의 충돌</strong><span>회원가입에서는 1인 1계정 원칙을 안내하지만, 아이디 찾기 결과에는 한 사람의 계정이 여러 개 표시됩니다.</span></a>
+
+</section>
+<section>
+<h2>2. 메뉴별 현황</h2>
+<p>일정은 WBS v4.0(31주차)의 계획일이며 실제 진행 상황과 다를 수 있습니다. 08 주문/결제는 회원, 비회원 순서입니다.</p>
+<div class="wide"><table class="menus"><thead><tr><th scope="col">메뉴</th><th scope="col">조사</th><th scope="col">높음</th><th scope="col">보통</th><th scope="col">낮음</th><th scope="col">계획</th></tr></thead><tbody><tr><td>01 공통</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.01.18~27.02.15</td></tr><tr><td>02 메인</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.03.12</td></tr><tr><td><a href="backend/03.html">03 로그인 &amp; 회원가입</a></td><td><span class="state is-on">조사 완료</span></td><td>13</td><td>7</td><td>0</td><td>26.10.06~27.01.22</td></tr><tr><td>04 마이페이지</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.02.26</td></tr><tr><td>05 사용처 탐색</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.01.18~27.01.29</td></tr><tr><td>06 상품</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.01.18~27.02.19</td></tr><tr><td>07 제휴카드</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.01.18~27.02.26</td></tr><tr><td>08 주문/결제</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.01.18~27.02.19<br />27.01.25~27.02.26</td></tr><tr><td>09 프로모션/이벤트</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.03.26</td></tr><tr><td>10 쿠폰북</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.03.02~27.03.31</td></tr><tr><td>11 공항안내</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.03.31</td></tr><tr><td>12 고객센터</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.03.02~27.03.31</td></tr><tr><td>13 앱 설정</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.03.31</td></tr><tr><td>14 기타(오류·로딩 등)</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.01~27.03.31</td></tr><tr><td>15 판매채널</td><td><span class="state">조사 전</span></td><td>-</td><td>-</td><td>-</td><td>27.02.15~27.03.26</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><p>백엔드 파트</p></footer>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/survey.js"></script>
+<script src="assets/js/mermaid.js"></script>
+</body>
+</html>

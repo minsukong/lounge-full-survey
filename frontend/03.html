@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>03 로그인 &amp; 회원가입 · 프론트엔드</title>
+<link rel="stylesheet" href="../assets/style/presentation-theme.css" />
+<link rel="stylesheet" href="../assets/style/survey.css" />
+</head>
+<body>
+<header>
+<div class="type">더라운지 3.0 FO 상황판</div>
+<h1>03 로그인 &amp; 회원가입 · 프론트엔드</h1>
+<p>조사 범위: 로그인, SNS 로그인, 아이디·비밀번호 찾기, 회원가입, 가입 완료 (기획서 A~G)</p>
+<nav class="survey-nav" aria-label="파트 이동"><a href="../index.html">전체 상황판</a><a href="../design.html">디자인</a><a href="../frontend.html" aria-current="page">프론트엔드</a><a href="../backend.html">백엔드</a><a href="../app.html">앱</a></nav><nav class="survey-nav menu-nav" aria-label="프론트엔드 메뉴 이동"><a href="../frontend.html">핵심</a><span title="조사 전">01 공통</span><span title="조사 전">02 메인</span><a href="../frontend/03.html" aria-current="page">03 로그인 &amp; 회원가입</a><span title="조사 전">04 마이페이지</span><span title="조사 전">05 사용처 탐색</span><span title="조사 전">06 상품</span><span title="조사 전">07 제휴카드</span><span title="조사 전">08 주문/결제</span><span title="조사 전">09 프로모션/이벤트</span><span title="조사 전">10 쿠폰북</span><span title="조사 전">11 공항안내</span><span title="조사 전">12 고객센터</span><span title="조사 전">13 앱 설정</span><span title="조사 전">14 기타(오류·로딩 등)</span><span title="조사 전">15 판매채널</span></nav>
+</header>
+<main>
+<section>
+<h2 class="bx-active">1. 흐름과 확인할 지점</h2>
+<h3>로그인</h3>
+<figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 로그인 흐름과 문제가 있는 곳
+  accDescr: 앱을 열면 생체인증이나 간편비밀번호를 먼저 시도하고, 로그인 선택 화면에서 SNS나 아이디로 로그인합니다.
+  O[&quot;앱 실행&quot;] --&gt; Q[&quot;생체인증&lt;br/&gt;간편비밀번호&quot;]
+  Q --&gt; H[&quot;메인&quot;]
+  Q --&gt; P[&quot;로그인 선택&quot;]
+  P --&gt; S[&quot;SNS 로그인&quot;]
+  P --&gt; I[&quot;아이디 로그인&quot;]
+  S --&gt; N[&quot;기존 회원&lt;br/&gt;SNS 연결&quot;]
+  S --&gt; H
+  I --&gt; H
+  I --&gt; F[&quot;5회 실패 제한&quot;]
+  I --&gt; X[&quot;이용정지&quot;]
+  I --&gt; R[&quot;휴면 해제&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class Q,P,S,N,I,X,H bad
+</div><figcaption>빨간색: 프론트엔드 파트에서 확인할 문제가 있는 단계</figcaption></figure><h3>회원가입</h3>
+<figure class="diagram-frame"><div class="mermaid">
+flowchart TB
+  accTitle: 회원가입 흐름과 확인할 지점
+  accDescr: 내국인과 어린이는 본인확인 후, 외국인은 바로 가입방식을 선택하고 약관 동의와 추가정보 입력을 거쳐 가입을 완료합니다.
+  T[&quot;회원 유형 선택&quot;] --&gt;|&quot;내국인·어린이&quot;| I[&quot;본인확인&quot;]
+  T --&gt;|&quot;외국인&quot;| W[&quot;가입방식 선택&quot;]
+  I --&gt; W
+  W --&gt; A[&quot;약관 동의&quot;]
+  A --&gt;|&quot;어린이&quot;| G[&quot;보호자 동의&quot;]
+  A --&gt; P[&quot;추가정보 입력&quot;]
+  G --&gt; P
+  P --&gt; D[&quot;가입 완료&quot;]
+  D --&gt; L[&quot;간편비밀번호&lt;br/&gt;생체인증 연결&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class T,I,A,G,P,L bad
+</div><figcaption>빨간색: 프론트엔드 파트에서 확인할 문제가 있는 단계</figcaption></figure>
+</section>
+<section>
+<h2>2. 우선순위 높음 13개</h2>
+<article class="issue" id="S03-01"><h3><span class="level level-1">높음</span> 생체인증 실패 후 이동 화면 불일치</h3><p>생체인증에 실패했을 때 이동하는 화면이 로그인 선택(A-1)과 아이디/비밀번호 로그인(A-4)으로 다르게 적혀 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 생체인증 실패 후 이동 충돌
+  accDescr: 앱 실행 후 생체인증이 실패하면 A 설명은 A-1로, A-8 화면은 A-4로 간다고 적혀 있습니다.
+  S[&quot;앱 실행&quot;] --&gt; B[&quot;생체인증&quot;]
+  B --&gt;|&quot;성공&quot;| M[&quot;메인&quot;]
+  B --&gt;|&quot;실패 · A 설명&quot;| A1[&quot;A-1 로그인 선택&quot;]
+  B --&gt;|&quot;실패 · A-8 설명&quot;| A4[&quot;A-4 아이디 로그인&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class A1,A4 bad
+</div><figcaption>A 설명, A-8 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>생체인증 실패 후 이동할 화면을 정해야 합니다. 생체인증과 간편비밀번호를 모두 설정한 회원에게 먼저 보여줄 인증 수단도 필요합니다.</dd><dt>제안</dt><dd>실패와 취소 모두 A-1로 이동하는 방식을 제안합니다. A-1에서는 SNS와 아이디 로그인을 모두 선택할 수 있습니다.</dd></dl><p class="meta">S03-01 · A 설명, A-8 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11325">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79460">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-01">앱</a></p></article>
+<article class="issue" id="S03-02"><h3><span class="level level-1">높음</span> 간편비밀번호와 잠금 비밀번호의 용어 혼용</h3><p>마이페이지에서는 로그인용 간편비밀번호와 앱 잠금용 잠금 비밀번호가 별도 기능입니다. 로그인 화면(A-7)에서는 두 용어를 함께 사용하고 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart TB
+  accTitle: 두 비밀번호의 쓰임
+  accDescr: 마이페이지에서는 간편비밀번호가 로그인용, 잠금 비밀번호가 앱 잠금용으로 나뉘지만 로그인 A-7 화면은 어느 쪽인지 불분명합니다.
+  E[&quot;마이페이지 E&lt;br/&gt;간편비밀번호&quot;] --&gt; L[&quot;로그인할 때 사용&quot;]
+  J[&quot;마이페이지 J&lt;br/&gt;잠금 비밀번호&quot;] --&gt; K[&quot;앱을 열 때 사용&quot;]
+  X[&quot;로그인 A-7&lt;br/&gt;제목: 잠금 비밀번호 입력&quot;] -.-&gt;|&quot;구분 필요&quot;| E
+  X -.-&gt;|&quot;구분 필요&quot;| J
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class X bad
+</div><figcaption>A-7 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>두 비밀번호가 같은 값인지, 따로 설정하는 값인지 정해야 합니다. 회원가입 완료 단계에서 설정하는 비밀번호가 어느 쪽인지도 확인이 필요합니다.</dd><dt>제안</dt><dd>별도 기능이라면 로그인에서는 A-7 제목을 포함해 모두 &quot;간편비밀번호&quot;로 통일하는 방식을 제안합니다.</dd></dl><p class="meta">S03-02 · A-7 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11253">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79390">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-02">디자인</a>, <a href="../backend/03.html#S03-02">백엔드</a>, <a href="../app/03.html#S03-02">앱</a></p></article>
+<article class="issue" id="S03-04"><h3><span class="level level-1">높음</span> 기존 회원의 SNS 연결 후 처리 불일치</h3><p>기존 계정에 SNS를 연결한 뒤의 동작이 설명마다 다릅니다. 연결이 끝나면 로그인된 상태가 되는지, 다시 로그인해야 하는지 알 수 없습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 기존 회원 SNS 연결 흐름의 빈칸
+  accDescr: 본인확인 후 기존 회원이면 연결을 묻고, 연결 뒤에 로그인 화면으로 갈지 화면을 유지할지 설명이 서로 다릅니다.
+  A[&quot;SNS 로그인&quot;] --&gt; B{&quot;가입된 SNS?&quot;}
+  B --&gt;|&quot;예&quot;| M[&quot;메인&quot;]
+  B --&gt;|&quot;아니요&quot;| C[&quot;본인확인&quot;]
+  C --&gt;|&quot;기존 회원&quot;| D[&quot;B-2 SNS 연결 확인&quot;]
+  C --&gt;|&quot;새 회원&quot;| J[&quot;회원가입&quot;]
+  D --&gt;|&quot;B-2 설명&quot;| L[&quot;로그인 화면&quot;]
+  D --&gt;|&quot;JOIN-A07&quot;| K[&quot;현재 화면 유지&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class L,K bad
+</div><figcaption>B-2, B-3 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>연결 전에 기존 계정 인증을 추가로 받는지, 연결 후 바로 로그인 처리하는지 정해야 합니다.</dd><dt>제안</dt><dd>본인확인을 이미 마친 상태이므로, 추가 인증 없이 연결하고 바로 로그인 처리하는 방식을 제안합니다.</dd></dl><p class="meta">S03-04 · B-2, B-3 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11486">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79718">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-04">백엔드</a></p></article>
+<article class="issue" id="S03-05"><h3><span class="level level-1">높음</span> 이용정지 회원의 문의 경로 없음</h3><p>이용정지 회원에게 고객센터 문의를 안내하지만, 1:1 문의는 로그인한 회원만 작성할 수 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 이용정지 회원의 문의 경로
+  accDescr: 이용정지 안내에서 고객센터를 누르면 1:1 문의로 가지만 로그인이 필요해 다시 막힙니다.
+  A[&quot;로그인 시도&quot;] --&gt; B[&quot;이용이 제한된 계정&quot;]
+  B --&gt; C[&quot;고객센터 버튼&quot;]
+  C --&gt; D[&quot;1:1 문의&lt;br/&gt;로그인 후 작성 가능&quot;]
+  D -.-&gt;|&quot;로그인 화면으로 복귀&quot;| A
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class D bad
+</div><figcaption>A-9 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>[고객센터] 버튼을 전화로 연결할지, 로그인 없이 작성하는 문의 화면으로 연결할지 정해야 합니다.</dd><dt>제안</dt><dd>전화 연결을 제안합니다. 앱에서는 전화 앱을 열고, PC에서는 전화번호를 안내합니다.</dd></dl><p class="meta">S03-05 · A-9 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11420">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79552">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-05">백엔드</a></p></article>
+<article class="issue" id="S03-07"><h3><span class="level level-1">높음</span> 로그인 유지 기준 없음</h3><p>앱을 다시 실행하거나 며칠 뒤 접속했을 때 로그인이 유지되는지에 대한 기준이 없습니다.</p><dl><dt>결정 사항</dt><dd>앱과 웹의 로그인 유지 기간, 만료 시 보여줄 화면, 여러 기기의 동시 로그인 허용 여부를 정해야 합니다.</dd><dt>제안</dt><dd>앱은 길게, 웹은 브라우저를 닫을 때까지 유지하도록 채널별 기준을 두고, 만료 후 다시 로그인하면 보던 화면으로 돌아가는 방식을 제안합니다.</dd></dl><p class="meta">S03-07 · A-1, A-4 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-14101">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82159">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-07">백엔드</a>, <a href="../app/03.html#S03-07">앱</a></p></article>
+<article class="issue" id="S03-08"><h3><span class="level level-1">높음</span> 미결 항목의 상세 내용 누락</h3><p>기획서에 미결-1, 3, 5, 6, 8이 표시되어 있지만 각 항목의 내용을 찾지 못했습니다. LGN-A16은 문구와 동작이 정해지지 않았습니다.</p><dl><dt>결정 사항</dt><dd>미결 목록이 담긴 문서를 받을 수 있는지, LGN-A16이 어떤 상황에서 표시되는지 확인해야 합니다.</dd><dt>제안</dt><dd>「개발 전달문서 v0.1」을 먼저 받고, 미결 목록을 기획서 한곳에 모으는 방식을 제안합니다.</dd></dl><p class="meta">S03-08 · 1-2. 얼럿 정의, LGN-A16 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-14540">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82596">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-08">백엔드</a></p></article>
+<article class="issue" id="S03-15"><h3><span class="level level-1">높음</span> SNS 로그인의 앱·웹 처리 구분 불일치</h3><p>기획서에는 모바일에서 SNS 앱을 호출한다고 적혀 있지만, IA에는 웹 화면(Web view)으로만 표시되어 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 앱에서 SNS 로그인을 처리하는 두 방법
+  accDescr: 웹 화면 안에서 바로 열면 구글 로그인이 막히고, 앱이 SNS 로그인을 열면 결과를 웹으로 넘겨 로그인할 수 있습니다.
+  B[&quot;로그인 화면(웹)&lt;br/&gt;SNS 버튼&quot;] --&gt;|&quot;IA 표시대로 웹에서&quot;| W[&quot;앱 안의 웹 화면&quot;]
+  W --&gt; X[&quot;구글 로그인 불가&quot;]
+  B --&gt;|&quot;제안: 앱에 요청&quot;| N[&quot;앱이 SNS 로그인&quot;]
+  N --&gt;|&quot;결과 전달&quot;| L[&quot;로그인 완료&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class X bad
+</div><figcaption>A-1, B, 3-1 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>앱에서 SNS 로그인을 Native로 처리할지, 웹 화면에서 처리할지 SNS별로 정해야 합니다. 로그인 결과를 서버에 전달할 주체도 필요합니다.</dd><dt>제안</dt><dd>앱에서는 네 가지 SNS를 모두 Native로 처리하고 결과만 웹에 전달하는 방식을 제안합니다. IA에도 Native 표시를 추가해야 합니다.</dd></dl><p class="meta">S03-15 · A-1, B, 3-1 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-15351">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-83409">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-15">앱</a>, <a href="../backend/03.html#S03-15">백엔드</a></p></article>
+<article class="issue" id="S03-16"><h3><span class="level level-1">높음</span> 간편비밀번호 화면의 Native 구분 불일치</h3><p>같은 6자리 입력 화면이지만 IA에는 로그인 때 Native, 회원가입 때 Web view, 마이페이지에서는 둘 다로 표시되어 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 간편비밀번호 화면별 IA 표시
+  accDescr: 가입 때 설정은 웹, 마이페이지 설정은 앱과 웹 모두, 로그인 입력은 앱으로 표시돼 있습니다.
+  G[&quot;가입 때 설정&quot;] --&gt; W[&quot;웹&quot;]
+  M[&quot;마이페이지 설정&quot;] --&gt; W
+  M --&gt; N[&quot;앱&quot;]
+  L[&quot;로그인 때 입력&quot;] --&gt; N
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class M bad
+</div><figcaption>A-7 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>세 화면을 앱과 웹 중 한쪽에서 개발하도록 통일할지 정해야 합니다.</dd><dt>제안</dt><dd>기기에 저장하는 기능으로 보고 설정, 입력, 변경을 모두 앱에서 처리하는 방식을 제안합니다.</dd></dl><p class="meta">S03-16 · A-7 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11253">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79390">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-16">앱</a></p></article>
+<article class="issue" id="S03-17"><h3><span class="level level-1">높음</span> 생체인증 결과의 앱·웹 전달 방식 없음</h3><p>생체인증은 앱에서 처리하고 실패 안내는 웹 로그인 화면에 표시됩니다. 앱과 웹이 주고받을 값은 정해지지 않았습니다.</p><figure class="diagram-frame"><div class="mermaid">
+sequenceDiagram
+  accTitle: 생체인증에서 앱과 웹이 주고받을 내용 제안
+  accDescr: 웹 로그인 화면이 앱에 생체인증을 요청하고 앱이 결과를 돌려주면 웹이 로그인 완료나 안내를 처리합니다.
+  participant W as 웹 로그인 화면
+  participant N as 앱
+  W-&gt;&gt;N: 생체인증 요청
+  N-&gt;&gt;N: 지문·얼굴 확인
+  N--&gt;&gt;W: 성공 / 취소 / 실패 / 미등록 / 미지원
+  W-&gt;&gt;W: 로그인 완료 또는 안내
+</div><figcaption>A 설명, A-8 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>앱 실행 직후의 자동 인증을 웹 화면을 열기 전에 마칠지, 실패 안내를 앱과 웹 중 어디에 표시할지, 인증 성공 후 로그인 상태를 웹에 어떻게 전달할지 정해야 합니다.</dd><dt>제안</dt><dd>앱은 인증 결과(성공, 취소, 실패, 미등록, 미지원)를 전달하고, 웹은 결과에 맞는 안내를 표시하는 방식을 제안합니다.</dd></dl><p class="meta">S03-17 · A 설명, A-8 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11325">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79460">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-17">앱</a></p></article>
+<article class="issue" id="S03-20"><h3><span class="level level-1">높음</span> 어린이 회원가입의 단계 순서 불일치</h3><p>어린이 회원의 본인확인 다음 단계가 보호자 결제 동의(F-3)와 가입방식 선택(E-5)으로 다르게 적혀 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 어린이 회원가입의 두 가지 순서
+  accDescr: 아동 본인확인 후 1번 표는 가입방식 선택과 약관 동의를 거쳐 보호자 결제 동의로 가고, E-1과 E-4 설명은 보호자 결제 동의로 바로 갑니다.
+  C[&quot;아동 본인확인&quot;] --&gt;|&quot;1번 표&quot;| M[&quot;가입방식 선택&quot;]
+  M --&gt; T[&quot;약관 동의&quot;]
+  T --&gt; G[&quot;F-3 보호자 결제 동의&quot;]
+  C --&gt;|&quot;E-1, E-4 설명&quot;| G
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class C bad
+</div><figcaption>E-1, E-4, F 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>본인확인 후 가입방식 선택과 약관 동의를 먼저 하는지, 보호자 동의를 먼저 받는지 정해야 합니다. 내국인으로 시작한 어린이가 본인확인을 다시 하는지도 확인이 필요합니다.</dd><dt>제안</dt><dd>개발팀 확인사항 1번 표의 순서(본인확인 → 가입방식 선택 → 약관 동의 → 보호자 동의 → 추가정보)로 통일하는 방식을 제안합니다. 내국인으로 시작한 경우에는 회원 유형 선택 화면으로 이동합니다.</dd></dl><p class="meta">S03-20 · E-1, E-4, F · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12604">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82101">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-20">디자인</a></p></article>
+<article class="issue" id="S03-21"><h3><span class="level level-1">높음</span> 외국인 SNS 회원가입의 약관 동의 단계 누락</h3><p>외국인이 SNS 로그인에서 회원가입으로 이어지면 추가정보 입력(F-2)으로 바로 이동합니다. 이 경로에는 약관 동의 단계가 없습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 외국인 SNS 회원가입 경로
+  accDescr: 회원가입 메뉴에서 시작하면 약관 동의를 거치지만, 로그인 화면의 SNS에서 시작하면 약관 동의 없이 추가정보 입력으로 이동합니다.
+  J[&quot;회원가입에서 시작&quot;] --&gt; T[&quot;E-7 약관 동의&quot;]
+  T --&gt; F[&quot;F-2 추가정보 입력&quot;]
+  L[&quot;SNS 로그인에서 시작&quot;] --&gt;|&quot;약관 동의 없음&quot;| F
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class L bad
+</div><figcaption>B-1, F-2 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>외국인 SNS 회원가입에서도 약관 동의를 먼저 받는지 확인해야 합니다.</dd><dt>제안</dt><dd>약관 동의(E-7)를 거친 뒤 추가정보 입력(F-2)으로 이동하는 방식을 제안합니다.</dd></dl><p class="meta">S03-21 · B-1, F-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11499">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82157">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-21">백엔드</a></p></article>
+<article class="issue" id="S03-22"><h3><span class="level level-1">높음</span> 외국인 회원가입의 여권정보 입력 누락</h3><p>회원 유형 선택 화면은 외국인이 여권정보를 등록해야 한다고 안내하지만, 추가정보 입력 화면(F-2)에는 여권정보 항목이 없습니다.</p><dl><dt>결정 사항</dt><dd>외국인에게 여권정보를 받는지 정해야 합니다. 받는다면 입력 항목과 확인 방법도 필요합니다.</dd><dt>제안</dt><dd>여권정보를 사용하는 업무가 없다면 E-1의 안내 문구에서 삭제하는 방식을 제안합니다.</dd></dl><p class="meta">S03-22 · E-1, F-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12484">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82144">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-22">디자인</a>, <a href="../backend/03.html#S03-22">백엔드</a></p></article>
+<article class="issue" id="S03-25"><h3><span class="level level-1">높음</span> 본인확인 후 앱 복귀와 입력값 유지 기준 없음</h3><p>본인확인은 토스, 카카오뱅크 같은 외부 앱이나 인증 창에서 진행됩니다. 인증을 마친 뒤 더라운지 앱으로 돌아오는 방식과 입력값을 유지하는 기준이 없습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 본인확인 중 앱 전환 지점
+  accDescr: 가입 화면에서 본인확인을 선택하면 외부 인증 앱으로 이동하고, 인증 후 더라운지 앱으로 복귀하는 방식과 입력값 유지 기준이 없습니다.
+  J[&quot;가입 화면(웹)&quot;] --&gt; O[&quot;외부 인증 앱&quot;]
+  O --&gt; R[&quot;더라운지 앱으로 복귀&lt;br/&gt;방식 미정&quot;]
+  R --&gt; K[&quot;입력값 유지&lt;br/&gt;기준 미정&quot;]
+  K --&gt; N[&quot;다음 단계&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class R,K bad
+</div><figcaption>E-2, F-5 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>외부 앱을 여는 주체와 복귀 방법, 인증 중 입력값을 보관할 위치와 기간을 정해야 합니다.</dd><dt>제안</dt><dd>앱에서는 Native가 외부 앱을 열고 복귀를 처리하며, 가입 중인 입력값은 서버의 임시 저장소에 짧은 시간만 보관하는 방식을 제안합니다. 아동 정보는 보호자 동의 전에 서버에 저장하지 않는 규칙이 있어 별도 확인이 필요합니다.</dd></dl><p class="meta">S03-25 · E-2, F-5 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12487">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82097">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-25">앱</a>, <a href="../backend/03.html#S03-25">백엔드</a></p></article>
+
+</section>
+<section>
+<h2>3. 우선순위 보통 11개</h2>
+<article class="issue" id="S03-09"><h3><span class="level level-2">보통</span> 로그인 버튼 활성 조건과 미입력 얼럿의 충돌</h3><p>아이디와 비밀번호를 모두 입력해야 로그인 버튼이 활성화됩니다. 이 조건에서는 미입력 얼럿이 표시될 수 없습니다.</p><dl><dt>결정 사항</dt><dd>버튼을 항상 활성화하고 누를 때 안내할지, 모두 입력할 때까지 비활성화할지 정해야 합니다.</dd><dt>제안</dt><dd>버튼은 항상 활성화하고 누락된 항목을 입력란 아래에 안내하는 방식을 제안합니다. 이 경우 LGN-A02~A04 얼럿은 삭제합니다.</dd></dl><p class="meta">S03-09 · A-4, LGN-A02~A04 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11072">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79218">댓글 위치</a></p></article>
+<article class="issue" id="S03-11"><h3><span class="level level-2">보통</span> 모바일 웹 기준 누락</h3><p>채널별 차이가 모바일과 PC로만 구분되어 있습니다. 휴대폰 브라우저에서 생체인증과 간편비밀번호를 노출하는지 알 수 없습니다.</p><dl><dt>결정 사항</dt><dd>모바일 웹에서 두 버튼을 숨길지, SNS 로그인을 어떤 방식으로 열지 정해야 합니다.</dd><dt>제안</dt><dd>채널을 앱, 모바일 웹, PC 웹으로 나누고, 모바일 웹에서는 PC와 같이 두 버튼을 숨기는 방식을 제안합니다.</dd></dl><p class="meta">S03-11 · 3-1. PC · 모바일 차이 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-15344">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-83402">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-11">앱</a></p></article>
+<article class="issue" id="S03-12"><h3><span class="level level-2">보통</span> 간편비밀번호 분실 시 안내 없음</h3><p>간편비밀번호 입력 화면에는 분실 안내가 없습니다. 5회 실패하면 아이디 로그인용 얼럿이 표시되어 [비밀번호 찾기]로 연결됩니다.</p><dl><dt>결정 사항</dt><dd>간편비밀번호를 잊은 회원에게 안내할 재설정 방법을 정해야 합니다.</dd><dt>제안</dt><dd>간편비밀번호 전용 얼럿을 만들고 &quot;다른 방법으로 로그인&quot; 버튼을 제공하는 방식을 제안합니다. 재설정은 로그인 후 마이페이지에서 합니다.</dd></dl><p class="meta">S03-12 · A-7 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11253">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79390">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-12">앱</a></p></article>
+<article class="issue" id="S03-13"><h3><span class="level level-2">보통</span> 얼럿 정의표의 제목 항목 누락</h3><p>화면의 얼럿에는 제목이 있지만 정의표에는 제목 항목이 없습니다. 제목을 붙이는 기준도 얼럿마다 다릅니다.</p><dl><dt>결정 사항</dt><dd>얼럿별로 제목을 정할지, &quot;알림&quot;으로 통일할지 정해야 합니다.</dd><dt>제안</dt><dd>정의표에 제목 열을 추가하는 방식을 제안합니다.</dd></dl><p class="meta">S03-13 · A-5, A-6, A-9 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11187">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82223">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-13">디자인</a></p></article>
+<article class="issue" id="S03-19"><h3><span class="level level-2">보통</span> 기획서의 화면 ID 누락과 오류</h3><p>기획서 화면은 A-1, B-2 같은 번호로만 구분되어 있습니다. PC 화면 30개에는 IA에 없는 ID가 동일하게 붙어 있습니다.</p><dl><dt>결정 사항</dt><dd>기획서 화면에 IA의 화면 ID를 표기할지, 실패나 이용정지 같은 상태 화면에도 별도 ID를 부여할지 정해야 합니다.</dd><dt>제안</dt><dd>화면에는 IA의 화면 ID를 표기하고, 상태는 A-5처럼 기획서 번호로 구분하는 방식을 제안합니다. 앱 관점 페이지의 표를 연결 초안으로 사용할 수 있습니다.</dd></dl><p class="meta">S03-19 · 03 페이지 전체 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-10838">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-78984">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-19">앱</a>, <a href="../design/03.html#S03-19">디자인</a></p></article>
+<article class="issue" id="S03-26"><h3><span class="level level-2">보통</span> 어린이 회원의 본인확인 수단 기준 없음</h3><p>어린이 회원의 본인확인에도 내국인과 같은 화면(E-2)을 사용합니다. 신용카드 인증과 금융인증서를 어린이에게도 표시하는지 적혀 있지 않습니다.</p><dl><dt>결정 사항</dt><dd>만 14세 미만 회원이 사용할 수 있는 본인확인 수단을 정해야 합니다.</dd><dt>제안</dt><dd>본인확인기관에 아동이 이용할 수 있는 수단을 확인한 뒤, 해당 수단만 표시하는 방식을 제안합니다.</dd></dl><p class="meta">S03-26 · E-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12487">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82101">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-26">디자인</a>, <a href="../backend/03.html#S03-26">백엔드</a></p></article>
+<article class="issue" id="S03-28"><h3><span class="level level-2">보통</span> 아이디 찾기 결과의 자동 입력 기준 미정</h3><p>아이디 찾기 결과에서 [로그인하기]를 누르면 선택한 아이디를 자동으로 입력할지 미정입니다. 결과 화면의 아이디는 일부가 가려져 있고 SNS 계정도 함께 표시됩니다.</p><dl><dt>결정 사항</dt><dd>가려진 아이디를 로그인 화면에 어떻게 입력할지, SNS 계정을 선택했을 때 어느 화면으로 이동할지 정해야 합니다.</dd><dt>제안</dt><dd>아이디는 자동으로 입력하지 않고, SNS 계정은 로그인 선택 화면(A-1)으로 이동하는 방식을 제안합니다.</dd></dl><p class="meta">S03-28 · C-5 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11933">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-83189">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-28">백엔드</a></p></article>
+<article class="issue" id="S03-30"><h3><span class="level level-2">보통</span> 회원 아이디와 이메일의 관계 미정</h3><p>아이디는 이메일 형식이며, 추가정보 입력에서 이메일을 다시 받아 인증합니다. 아이디로 쓰는 이메일과 연락용 이메일이 달라도 되는지, SNS 회원의 아이디를 무엇으로 정하는지 적혀 있지 않습니다.</p><dl><dt>결정 사항</dt><dd>아이디와 연락용 이메일의 관계, SNS에서 이메일을 제공하지 않을 때의 아이디를 정해야 합니다.</dd><dt>제안</dt><dd>아이디로 쓰는 이메일을 연락용 이메일의 기본값으로 채우는 방식을 제안합니다. SNS에서 이메일을 받지 못하면 추가정보에서 인증한 이메일을 사용합니다.</dd></dl><p class="meta">S03-30 · E-6, E-8, F-2, F-6 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12997">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82142">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-30">백엔드</a></p></article>
+<article class="issue" id="S03-31"><h3><span class="level level-2">보통</span> 본인확인 결과의 유효시간 없음</h3><p>인증 시간이 만료되면 처음부터 다시 진행한다는 얼럿이 있지만, 만료 기준이 되는 시간은 적혀 있지 않습니다.</p><dl><dt>결정 사항</dt><dd>비밀번호 재설정과 회원가입에서 본인확인 결과를 유지하는 시간을 각각 정해야 합니다.</dd><dt>제안</dt><dd>비밀번호 재설정은 10분, 회원가입은 30분을 초안으로 제안합니다. 보안 담당자의 확인이 필요합니다.</dd></dl><p class="meta">S03-31 · D-3, E 단계 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12216">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82804">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-31">백엔드</a></p></article>
+<article class="issue" id="S03-32"><h3><span class="level level-2">보통</span> 앱 푸시 수신 동의와 기기 알림 권한의 관계 없음</h3><p>회원가입에서 앱 푸시 수신 동의를 받지만, 휴대폰의 알림 권한을 언제 요청하는지 적혀 있지 않습니다. PC와 모바일 웹에서 가입할 때도 이 항목을 표시하는지 알 수 없습니다.</p><dl><dt>결정 사항</dt><dd>수신 동의와 기기 알림 권한이 다를 때의 처리와 채널별 노출 여부를 정해야 합니다.</dd><dt>제안</dt><dd>수신 동의는 모든 채널에서 받고, 기기 알림 권한은 앱에서 처음 실행할 때 별도로 요청하는 방식을 제안합니다.</dd></dl><p class="meta">S03-32 · E-7 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12863">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82124">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-32">앱</a></p></article>
+<article class="issue" id="S03-35"><h3><span class="level level-2">보통</span> 외국인·어린이 회원가입 화면의 IA 누락</h3><p>IA의 어린이 회원 화면은 결제 동의와 보호자 동의뿐입니다. 보호자 본인확인과 어린이 추가정보 입력 화면은 IA에 없고, 외국인 화면은 내국인과 한 줄로 묶여 있습니다.</p><dl><dt>결정 사항</dt><dd>회원 유형별로 다른 화면에 별도의 화면 ID를 부여할지 정해야 합니다.</dd><dt>제안</dt><dd>입력 항목이 다른 화면(F-2, F-5, F-6)은 IA에 추가하고, 내국인과 같은 화면은 기존 ID를 함께 사용하는 방식을 제안합니다.</dd></dl><p class="meta">S03-35 · F-1~F-6 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-13171">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82083">댓글 위치</a> · 함께 확인할 파트: <a href="../design/03.html#S03-35">디자인</a></p></article>
+
+</section>
+<section>
+<h2>4. 우선순위 낮음 1개</h2>
+<article class="issue" id="S03-14"><h3><span class="level level-3">낮음</span> SNS 로그인 설명의 화면 번호 불일치</h3><p>B 설명에 적힌 회원가입 화면 번호가 개발팀 확인사항 표의 번호와 다릅니다.</p><dl><dt>결정 사항</dt><dd>두 번호 중 어느 쪽이 최신인지 확인해야 합니다.</dd><dt>제안</dt><dd>개발팀 확인사항 표의 번호(E-5, E-7, F-2)로 통일하는 방식을 제안합니다.</dd></dl><p class="meta">S03-14 · B 설명 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11486">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79615">댓글 위치</a></p></article>
+
+</section>
+</main>
+<footer><p>03 로그인 &amp; 회원가입 · 프론트엔드</p></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/survey.js"></script>
+<script src="../assets/js/mermaid.js"></script>
+</body>
+</html>

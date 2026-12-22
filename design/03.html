@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>03 로그인 &amp; 회원가입 · 디자인</title>
+<link rel="stylesheet" href="../assets/style/presentation-theme.css" />
+<link rel="stylesheet" href="../assets/style/survey.css" />
+</head>
+<body>
+<header>
+<div class="type">더라운지 3.0 FO 상황판</div>
+<h1>03 로그인 &amp; 회원가입 · 디자인</h1>
+<p>조사 범위: 로그인, SNS 로그인, 아이디·비밀번호 찾기, 회원가입, 가입 완료 (기획서 A~G)</p>
+<nav class="survey-nav" aria-label="파트 이동"><a href="../index.html">전체 상황판</a><a href="../design.html" aria-current="page">디자인</a><a href="../frontend.html">프론트엔드</a><a href="../backend.html">백엔드</a><a href="../app.html">앱</a></nav><nav class="survey-nav menu-nav" aria-label="디자인 메뉴 이동"><a href="../design.html">핵심</a><span title="조사 전">01 공통</span><span title="조사 전">02 메인</span><a href="../design/03.html" aria-current="page">03 로그인 &amp; 회원가입</a><span title="조사 전">04 마이페이지</span><span title="조사 전">05 사용처 탐색</span><span title="조사 전">06 상품</span><span title="조사 전">07 제휴카드</span><span title="조사 전">08 주문/결제</span><span title="조사 전">09 프로모션/이벤트</span><span title="조사 전">10 쿠폰북</span><span title="조사 전">11 공항안내</span><span title="조사 전">12 고객센터</span><span title="조사 전">13 앱 설정</span><span title="조사 전">14 기타(오류·로딩 등)</span><span title="조사 전">15 판매채널</span></nav>
+</header>
+<main>
+<section>
+<h2 class="bx-active">1. 흐름과 확인할 지점</h2>
+<h3>로그인</h3>
+<figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 로그인 흐름과 문제가 있는 곳
+  accDescr: 앱을 열면 생체인증이나 간편비밀번호를 먼저 시도하고, 로그인 선택 화면에서 SNS나 아이디로 로그인합니다.
+  O[&quot;앱 실행&quot;] --&gt; Q[&quot;생체인증&lt;br/&gt;간편비밀번호&quot;]
+  Q --&gt; H[&quot;메인&quot;]
+  Q --&gt; P[&quot;로그인 선택&quot;]
+  P --&gt; S[&quot;SNS 로그인&quot;]
+  P --&gt; I[&quot;아이디 로그인&quot;]
+  S --&gt; N[&quot;기존 회원&lt;br/&gt;SNS 연결&quot;]
+  S --&gt; H
+  I --&gt; H
+  I --&gt; F[&quot;5회 실패 제한&quot;]
+  I --&gt; X[&quot;이용정지&quot;]
+  I --&gt; R[&quot;휴면 해제&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class O,Q,I,R bad
+</div><figcaption>빨간색: 디자인 파트에서 확인할 문제가 있는 단계</figcaption></figure><h3>회원가입</h3>
+<figure class="diagram-frame"><div class="mermaid">
+flowchart TB
+  accTitle: 회원가입 흐름과 확인할 지점
+  accDescr: 내국인과 어린이는 본인확인 후, 외국인은 바로 가입방식을 선택하고 약관 동의와 추가정보 입력을 거쳐 가입을 완료합니다.
+  T[&quot;회원 유형 선택&quot;] --&gt;|&quot;내국인·어린이&quot;| I[&quot;본인확인&quot;]
+  T --&gt;|&quot;외국인&quot;| W[&quot;가입방식 선택&quot;]
+  I --&gt; W
+  W --&gt; A[&quot;약관 동의&quot;]
+  A --&gt;|&quot;어린이&quot;| G[&quot;보호자 동의&quot;]
+  A --&gt; P[&quot;추가정보 입력&quot;]
+  G --&gt; P
+  P --&gt; D[&quot;가입 완료&quot;]
+  D --&gt; L[&quot;간편비밀번호&lt;br/&gt;생체인증 연결&quot;]
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class T,I,G,P,L bad
+</div><figcaption>빨간색: 디자인 파트에서 확인할 문제가 있는 단계</figcaption></figure>
+</section>
+<section>
+<h2>2. 우선순위 높음 6개</h2>
+<article class="issue" id="S03-02"><h3><span class="level level-1">높음</span> 간편비밀번호와 잠금 비밀번호의 용어 혼용</h3><p>마이페이지에서는 로그인용 간편비밀번호와 앱 잠금용 잠금 비밀번호가 별도 기능입니다. 로그인 화면(A-7)에서는 두 용어를 함께 사용하고 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart TB
+  accTitle: 두 비밀번호의 쓰임
+  accDescr: 마이페이지에서는 간편비밀번호가 로그인용, 잠금 비밀번호가 앱 잠금용으로 나뉘지만 로그인 A-7 화면은 어느 쪽인지 불분명합니다.
+  E[&quot;마이페이지 E&lt;br/&gt;간편비밀번호&quot;] --&gt; L[&quot;로그인할 때 사용&quot;]
+  J[&quot;마이페이지 J&lt;br/&gt;잠금 비밀번호&quot;] --&gt; K[&quot;앱을 열 때 사용&quot;]
+  X[&quot;로그인 A-7&lt;br/&gt;제목: 잠금 비밀번호 입력&quot;] -.-&gt;|&quot;구분 필요&quot;| E
+  X -.-&gt;|&quot;구분 필요&quot;| J
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class X bad
+</div><figcaption>A-7 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>두 비밀번호가 같은 값인지, 따로 설정하는 값인지 정해야 합니다. 회원가입 완료 단계에서 설정하는 비밀번호가 어느 쪽인지도 확인이 필요합니다.</dd><dt>제안</dt><dd>별도 기능이라면 로그인에서는 A-7 제목을 포함해 모두 &quot;간편비밀번호&quot;로 통일하는 방식을 제안합니다.</dd></dl><p class="meta">S03-02 · A-7 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11253">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-79390">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-02">프론트엔드</a>, <a href="../backend/03.html#S03-02">백엔드</a>, <a href="../app/03.html#S03-02">앱</a></p></article>
+<article class="issue" id="S03-06"><h3><span class="level level-1">높음</span> 휴면 해제 화면 누락</h3><p>휴면 계정은 휴면 해제 화면으로 이동한다고 적혀 있지만, 해당 화면을 기획서 03 페이지와 IA에서 찾지 못했습니다.</p><dl><dt>결정 사항</dt><dd>휴면 제도의 운영 여부를 정해야 합니다. 운영한다면 휴면 기준 기간과 해제 방법도 필요합니다.</dd><dt>제안</dt><dd>휴면 제도를 운영하지 않는다면 얼럿을 삭제하고, 운영한다면 본인확인 후 바로 해제하는 방식을 제안합니다.</dd></dl><p class="meta">S03-06 · LGN-A15 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-14533">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82585">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-06">백엔드</a></p></article>
+<article class="issue" id="S03-18"><h3><span class="level level-1">높음</span> 앱 잠금 화면의 IA 누락</h3><p>마이페이지에 앱 잠금 설정이 있지만 IA에는 해당 화면이 없습니다. 앱을 열 때 잠금을 해제하는 화면도 기획서에서 찾지 못했습니다.</p><dl><dt>결정 사항</dt><dd>잠금 화면을 표시하는 시점과 5회 실패 또는 비밀번호 분실 시 처리 방법을 정해야 합니다. 간편비밀번호 로그인도 함께 설정한 경우의 입력 순서도 필요합니다.</dd><dt>제안</dt><dd>앱 잠금 설정과 잠금 해제 화면을 IA에 Native로 추가하고 화면 ID를 부여하는 방식을 제안합니다.</dd></dl><p class="meta">S03-18 · 마이페이지 J · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009514-9344">기획서 보기</a> · 함께 확인할 파트: <a href="../app/03.html#S03-18">앱</a></p></article>
+<article class="issue" id="S03-20"><h3><span class="level level-1">높음</span> 어린이 회원가입의 단계 순서 불일치</h3><p>어린이 회원의 본인확인 다음 단계가 보호자 결제 동의(F-3)와 가입방식 선택(E-5)으로 다르게 적혀 있습니다.</p><figure class="diagram-frame"><div class="mermaid">
+flowchart LR
+  accTitle: 어린이 회원가입의 두 가지 순서
+  accDescr: 아동 본인확인 후 1번 표는 가입방식 선택과 약관 동의를 거쳐 보호자 결제 동의로 가고, E-1과 E-4 설명은 보호자 결제 동의로 바로 갑니다.
+  C[&quot;아동 본인확인&quot;] --&gt;|&quot;1번 표&quot;| M[&quot;가입방식 선택&quot;]
+  M --&gt; T[&quot;약관 동의&quot;]
+  T --&gt; G[&quot;F-3 보호자 결제 동의&quot;]
+  C --&gt;|&quot;E-1, E-4 설명&quot;| G
+  classDef bad fill:#fbeff0,stroke:#d63d4a,color:#1e2124
+  class C bad
+</div><figcaption>E-1, E-4, F 기준</figcaption></figure><dl><dt>결정 사항</dt><dd>본인확인 후 가입방식 선택과 약관 동의를 먼저 하는지, 보호자 동의를 먼저 받는지 정해야 합니다. 내국인으로 시작한 어린이가 본인확인을 다시 하는지도 확인이 필요합니다.</dd><dt>제안</dt><dd>개발팀 확인사항 1번 표의 순서(본인확인 → 가입방식 선택 → 약관 동의 → 보호자 동의 → 추가정보)로 통일하는 방식을 제안합니다. 내국인으로 시작한 경우에는 회원 유형 선택 화면으로 이동합니다.</dd></dl><p class="meta">S03-20 · E-1, E-4, F · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12604">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82101">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-20">프론트엔드</a></p></article>
+<article class="issue" id="S03-22"><h3><span class="level level-1">높음</span> 외국인 회원가입의 여권정보 입력 누락</h3><p>회원 유형 선택 화면은 외국인이 여권정보를 등록해야 한다고 안내하지만, 추가정보 입력 화면(F-2)에는 여권정보 항목이 없습니다.</p><dl><dt>결정 사항</dt><dd>외국인에게 여권정보를 받는지 정해야 합니다. 받는다면 입력 항목과 확인 방법도 필요합니다.</dd><dt>제안</dt><dd>여권정보를 사용하는 업무가 없다면 E-1의 안내 문구에서 삭제하는 방식을 제안합니다.</dd></dl><p class="meta">S03-22 · E-1, F-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12484">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82144">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-22">프론트엔드</a>, <a href="../backend/03.html#S03-22">백엔드</a></p></article>
+<article class="issue" id="S03-24"><h3><span class="level level-1">높음</span> 1인 1계정 원칙과 아이디 찾기 결과의 충돌</h3><p>회원가입에서는 1인 1계정 원칙을 안내하지만, 아이디 찾기 결과에는 한 사람의 계정이 여러 개 표시됩니다.</p><dl><dt>결정 사항</dt><dd>한 사람이 여러 계정을 가질 수 있는 경우를 정해야 합니다. 기존 더라운지 회원의 중복 계정을 통합하는지도 확인이 필요합니다.</dd><dt>제안</dt><dd>기존 회원의 중복 계정이 남는 경우에만 여러 개를 표시하고, 신규 가입은 1개로 제한하는 방식을 제안합니다.</dd></dl><p class="meta">S03-24 · E-1, E-3, C-5 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11933">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-83180">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-24">백엔드</a></p></article>
+
+</section>
+<section>
+<h2>3. 우선순위 보통 9개</h2>
+<article class="issue" id="S03-10"><h3><span class="level level-2">보통</span> PC 아이디/비밀번호 로그인 화면 누락</h3><p>PC는 로그인 선택 화면(내국인, 외국인)만 있습니다. 아이디/비밀번호 입력 화면과 오류 상태는 찾지 못했습니다.</p><dl><dt>결정 사항</dt><dd>PC 화면을 별도로 디자인할지, 모바일 화면을 고정 폭으로 가운데에 배치할지 정해야 합니다.</dd><dt>제안</dt><dd>모바일 화면을 PC 가운데에 배치하는 공통 규칙을 적용하고, 고정 폭만 확정하는 방식을 제안합니다.</dd></dl><p class="meta">S03-10 · PC 로그인 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-15325">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-83383">댓글 위치</a></p></article>
+<article class="issue" id="S03-13"><h3><span class="level level-2">보통</span> 얼럿 정의표의 제목 항목 누락</h3><p>화면의 얼럿에는 제목이 있지만 정의표에는 제목 항목이 없습니다. 제목을 붙이는 기준도 얼럿마다 다릅니다.</p><dl><dt>결정 사항</dt><dd>얼럿별로 제목을 정할지, &quot;알림&quot;으로 통일할지 정해야 합니다.</dd><dt>제안</dt><dd>정의표에 제목 열을 추가하는 방식을 제안합니다.</dd></dl><p class="meta">S03-13 · A-5, A-6, A-9 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11187">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82223">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-13">프론트엔드</a></p></article>
+<article class="issue" id="S03-19"><h3><span class="level level-2">보통</span> 기획서의 화면 ID 누락과 오류</h3><p>기획서 화면은 A-1, B-2 같은 번호로만 구분되어 있습니다. PC 화면 30개에는 IA에 없는 ID가 동일하게 붙어 있습니다.</p><dl><dt>결정 사항</dt><dd>기획서 화면에 IA의 화면 ID를 표기할지, 실패나 이용정지 같은 상태 화면에도 별도 ID를 부여할지 정해야 합니다.</dd><dt>제안</dt><dd>화면에는 IA의 화면 ID를 표기하고, 상태는 A-5처럼 기획서 번호로 구분하는 방식을 제안합니다. 앱 관점 페이지의 표를 연결 초안으로 사용할 수 있습니다.</dd></dl><p class="meta">S03-19 · 03 페이지 전체 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-10838">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-78984">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-19">앱</a>, <a href="../frontend/03.html#S03-19">프론트엔드</a></p></article>
+<article class="issue" id="S03-26"><h3><span class="level level-2">보통</span> 어린이 회원의 본인확인 수단 기준 없음</h3><p>어린이 회원의 본인확인에도 내국인과 같은 화면(E-2)을 사용합니다. 신용카드 인증과 금융인증서를 어린이에게도 표시하는지 적혀 있지 않습니다.</p><dl><dt>결정 사항</dt><dd>만 14세 미만 회원이 사용할 수 있는 본인확인 수단을 정해야 합니다.</dd><dt>제안</dt><dd>본인확인기관에 아동이 이용할 수 있는 수단을 확인한 뒤, 해당 수단만 표시하는 방식을 제안합니다.</dd></dl><p class="meta">S03-26 · E-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12487">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82101">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-26">프론트엔드</a>, <a href="../backend/03.html#S03-26">백엔드</a></p></article>
+<article class="issue" id="S03-27"><h3><span class="level level-2">보통</span> 인증번호 발송 조건과 안내 문구의 충돌</h3><p>안내 문구는 등록된 연락처와 같아야 인증번호를 받을 수 있다고 하지만, 설명에는 인증번호를 확인한 뒤 회원 일치 여부를 판정한다고 적혀 있습니다.</p><dl><dt>결정 사항</dt><dd>회원이 아닌 사람에게도 인증번호를 발송하는지 정해야 합니다.</dd><dt>제안</dt><dd>회원 여부와 관계없이 인증번호를 발송하고, 안내 문구를 &quot;회원 정보에 등록한 휴대폰번호를 입력해주세요.&quot;로 바꾸는 방식을 제안합니다. 발송 전에 회원 여부를 알리지 않아 가입 여부가 드러나지 않습니다.</dd></dl><p class="meta">S03-27 · C-1, C-4 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11671">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82176">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-27">백엔드</a></p></article>
+<article class="issue" id="S03-29"><h3><span class="level level-2">보통</span> 재사용할 수 없는 비밀번호의 범위 불일치</h3><p>새 비밀번호로 사용할 수 없는 범위가 &quot;현재 비밀번호&quot;와 &quot;이전에 사용한 비밀번호&quot;로 다르게 적혀 있습니다.</p><dl><dt>결정 사항</dt><dd>현재 비밀번호만 제한하는지, 과거 비밀번호까지 제한하는지 정해야 합니다. 과거 비밀번호를 제한한다면 개수도 필요합니다.</dd><dt>제안</dt><dd>공통 규칙에 맞춰 현재 비밀번호만 제한하고 FPW-A09의 문구를 수정하는 방식을 제안합니다.</dd></dl><p class="meta">S03-29 · D-3, D-4 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-12255">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82793">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-29">백엔드</a></p></article>
+<article class="issue" id="S03-33"><h3><span class="level level-2">보통</span> 가입 완료 화면의 생체인증 연결 과정 누락</h3><p>가입 완료 화면에 생체인증 연결 버튼이 있지만, 버튼을 누른 뒤의 화면과 실패 처리가 없습니다.</p><dl><dt>결정 사항</dt><dd>생체인증 연결의 진행 화면, 실패와 미지원 기기의 처리를 정해야 합니다.</dd><dt>제안</dt><dd>마이페이지의 생체인증 연결과 같은 과정을 사용하고, 지원하지 않는 기기에서는 버튼을 숨기는 방식을 제안합니다.</dd></dl><p class="meta">S03-33 · G-1, G-2 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-13640">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82151">댓글 위치</a> · 함께 확인할 파트: <a href="../app/03.html#S03-33">앱</a></p></article>
+<article class="issue" id="S03-34"><h3><span class="level level-2">보통</span> 어린이 회원이 만 14세가 된 후의 기준 없음</h3><p>어린이 회원이 만 14세가 되었을 때 일반 회원으로 전환하는 기준을 찾지 못했습니다.</p><dl><dt>결정 사항</dt><dd>전환 방법, 본인 동의를 다시 받는지, 보호자가 정한 결제 한도를 언제 해제하는지 정해야 합니다.</dd><dt>제안</dt><dd>만 14세가 된 후 처음 로그인할 때 본인확인과 약관 동의를 받고 전환하는 방식을 제안합니다.</dd></dl><p class="meta">S03-34 · F · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-13178">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82137">댓글 위치</a> · 함께 확인할 파트: <a href="../backend/03.html#S03-34">백엔드</a></p></article>
+<article class="issue" id="S03-35"><h3><span class="level level-2">보통</span> 외국인·어린이 회원가입 화면의 IA 누락</h3><p>IA의 어린이 회원 화면은 결제 동의와 보호자 동의뿐입니다. 보호자 본인확인과 어린이 추가정보 입력 화면은 IA에 없고, 외국인 화면은 내국인과 한 줄로 묶여 있습니다.</p><dl><dt>결정 사항</dt><dd>회원 유형별로 다른 화면에 별도의 화면 ID를 부여할지 정해야 합니다.</dd><dt>제안</dt><dd>입력 항목이 다른 화면(F-2, F-5, F-6)은 IA에 추가하고, 내국인과 같은 화면은 기존 ID를 함께 사용하는 방식을 제안합니다.</dd></dl><p class="meta">S03-35 · F-1~F-6 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-13171">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82083">댓글 위치</a> · 함께 확인할 파트: <a href="../frontend/03.html#S03-35">프론트엔드</a></p></article>
+
+</section>
+<section>
+<h2>4. 우선순위 낮음 1개</h2>
+<article class="issue" id="S03-36"><h3><span class="level level-3">낮음</span> 같은 의미의 용어와 문구 혼용</h3><p>같은 항목을 화면에서는 &quot;휴대전화번호&quot;, 얼럿에서는 &quot;휴대폰번호&quot;로 표시합니다. 비밀번호 불일치 문구도 화면과 얼럿 정의가 다릅니다.</p><dl><dt>결정 사항</dt><dd>화면과 얼럿에 함께 사용할 표준 용어를 정해야 합니다.</dd><dt>제안</dt><dd>얼럿 정의에 적힌 &quot;휴대폰번호&quot;로 통일하고, 비밀번호 불일치 문구는 COM-PW-A02를 사용하는 방식을 제안합니다.</dd></dl><p class="meta">S03-36 · C, D, E, 1-2. 얼럿 정의 · <a href="https://www.figma.com/design/ZaWttRV8l9QTzMWgUzZSXc/?node-id=40009484-11671">기획서 보기</a> · <a href="https://www.figma.com/design/tvntsqEnp52gwvZZzTPYlx/?node-id=40011958-82729">댓글 위치</a></p></article>
+
+</section>
+</main>
+<footer><p>03 로그인 &amp; 회원가입 · 디자인</p></footer>
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/survey.js"></script>
+<script src="../assets/js/mermaid.js"></script>
+</body>
+</html>
